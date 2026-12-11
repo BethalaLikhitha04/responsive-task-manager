@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Taskflow — your day, in focus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Taskflow home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>taskflow<span class="brand-period">.</span></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation">
+        <button class="nav-item active" type="button" data-filter="all">
+          <span class="nav-icon grid-icon" aria-hidden="true"></span>All tasks
+          <span class="nav-count" id="all-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-filter="pending">
+          <span class="nav-icon circle-icon" aria-hidden="true"></span>In progress
+          <span class="nav-count" id="pending-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-filter="completed">
+          <span class="nav-icon check-icon" aria-hidden="true"></span>Completed
+        </button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-sparkle" aria-hidden="true">✦</div>
+        <p class="note-title">Make space for what matters.</p>
+        <p class="note-copy">Small steps, done consistently, lead to big things.</p>
+      </div>
+      <div class="sidebar-footer"><span class="online-dot"></span>Your focus, your pace</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <p class="date-label" id="today-label"></p>
+        <span class="avatar" aria-label="Your workspace">T</span>
+      </header>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1 id="page-title">A little progress<br class="mobile-break"> every day<span class="heading-period">.</span></h1>
+          <p class="subtitle">Keep your priorities close and your momentum going.</p>
+        </div>
+        <button class="primary-button" id="new-task-button" type="button"><span aria-hidden="true">＋</span> New task</button>
+      </section>
+
+      <section class="reminders-panel" aria-labelledby="reminders-title">
+        <div class="reminder-icon" aria-hidden="true">↗</div>
+        <div class="reminder-content">
+          <div class="reminder-heading">
+            <h2 id="reminders-title">Needs your attention</h2>
+            <span class="reminder-count" id="reminder-count">0</span>
+          </div>
+          <div id="reminders-list" class="reminders-list">
+            <p class="reminder-empty">You're all caught up. Enjoy the breathing room.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LIST</p>
+            <h2 id="tasks-title">All tasks <span id="task-count" class="heading-count">0</span></h2>
+          </div>
+          <label class="filter-label">
+            <span class="visually-hidden">Filter tasks</span>
+            <select id="task-filter" aria-label="Filter tasks">
+              <option value="all">All tasks</option>
+              <option value="pending">In progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite">
+          <div class="loading-state">Gathering your tasks…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" class="task-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">MAKE IT HAPPEN</p>
+          <h2 id="dialog-title">Create a task</h2>
+        </div>
+        <button class="icon-button close-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <input type="hidden" id="task-id">
+      <label for="task-title">Task name</label>
+      <input id="task-title" name="title" type="text" maxlength="160" placeholder="What would you like to get done?" required>
+      <label for="task-description">A few details <span class="optional">(optional)</span></label>
+      <textarea id="task-description" name="description" rows="3" placeholder="Add a note to future you…"></textarea>
+      <label for="task-due-date">Due date</label>
+      <input id="task-due-date" name="due_date" type="date" required>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="form-actions">
+        <button class="secondary-button close-dialog" type="button">Cancel</button>
+        <button class="primary-button" id="save-task-button" type="submit">Add task</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
